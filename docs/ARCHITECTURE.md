@@ -5,6 +5,7 @@
 - **Core/Math** — dependency-free value types shared across runtimes.
 - **Core/Physics2D** — fixed-step circle/AABB rigid bodies, impulses, friction, damping and sleep.
 - **Core/Physics3D** — fixed-step sphere/AABB bodies with contacts and sleep.
+- **Physics broad phase** — deterministic X-axis sweep-and-prune, bilateral layer/mask filtering, triggers, overlap queries, and started/persisted/ended contact events.
 - **Core/Voxels** — materials, health, radial damage, six-neighbour support graph, fragment extraction and exposed-face meshing.
 - **Unity** — MonoBehaviour adapters, Unity Mesh conversion, ray/projectile damage and Rigidbody fragment creation.
 

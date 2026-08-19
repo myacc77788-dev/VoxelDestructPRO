@@ -27,6 +27,12 @@ namespace VoxelDestruct.Physics2D
         public float Restitution { get; set; } = 0.1f;
         public float Friction { get; set; } = 0.6f;
         public float LinearDamping { get; set; } = 0.02f;
+        /// <summary>Category bits this body belongs to.</summary>
+        public uint CollisionLayer { get; set; } = 1;
+        /// <summary>Category bits this body accepts contacts from.</summary>
+        public uint CollisionMask { get; set; } = uint.MaxValue;
+        /// <summary>Triggers report contacts but do not apply physical impulses.</summary>
+        public bool IsTrigger { get; set; }
         public bool IsSleeping { get; internal set; }
         internal float SleepTime;
         internal Vec2 Force;

@@ -14,6 +14,8 @@
 - Unity-компонент, обновляющий `Mesh`/`MeshCollider` и создающий физические обломки;
 - 2D fixed-step physics: круги, AABB, гравитация, силы, импульсы, вращательная реакция, restitution, friction, damping, sleeping;
 - 3D fixed-step physics: сферы, AABB, импульсы, friction, damping, sleeping;
+- sweep-and-prune broad phase, collision layers/masks, triggers и полный жизненный цикл контактов;
+- overlap queries для gameplay, серверных и научных симуляций;
 - headless API без Unity-зависимостей;
 - unit tests и CI.
 
@@ -102,7 +104,7 @@ world.Step(1f / 60f);
 
 - Box colliders axis-aligned; ориентация боксов пока не участвует в narrow phase.
 - 3D angular dynamics, joints, CCD, GJK/EPA и сетевой fixed-point режим ещё не реализованы.
-- Broad phase первой версии использует детерминированный перебор пар — для тысяч тел нужен BVH/spatial hash.
+- Broad phase использует sweep-and-prune по оси X; для сильно сгруппированных тысяч тел следующим шагом остаётся dynamic BVH.
 - Unity создаёт один convex fragment mesh на остров; очень большие острова следует декомпозировать или чанковать.
 
 Подробнее: [архитектура и контракт симуляции](docs/ARCHITECTURE.md).

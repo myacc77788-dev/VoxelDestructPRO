@@ -12,6 +12,10 @@ namespace VoxelDestruct.Physics3D
         public Vec3 Position{get;set;} public Vec3 Velocity{get;set;}
         public float Mass{get;} public float InverseMass{get;}
         public float Restitution{get;set;}=.1f; public float Friction{get;set;}=.6f; public float LinearDamping{get;set;}=.02f;
+        /// <summary>Category and mask bits allow inexpensive collision filtering.</summary>
+        public uint CollisionLayer{get;set;}=1; public uint CollisionMask{get;set;}=uint.MaxValue;
+        /// <summary>Triggers emit lifecycle events without applying impulses.</summary>
+        public bool IsTrigger{get;set;}
         public bool IsSleeping{get;internal set;} internal float SleepTime; internal Vec3 Force;
         public void AddForce(Vec3 force){Force+=force;Wake();}
         public void AddImpulse(Vec3 impulse){if(Type==BodyType.Dynamic){Velocity+=impulse*InverseMass;Wake();}}

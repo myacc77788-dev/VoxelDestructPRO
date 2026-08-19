@@ -5,11 +5,12 @@ using VoxelDestruct.Physics;
 
 namespace VoxelDestruct.Physics2D
 {
-    /// <summary>Fixed-step impulse world. Calls and pair traversal are deterministic for a fixed runtime.</summary>
+    /// <summary>Fixed-step impulse world with sweep-and-prune broad phase and contact lifecycle events.</summary>
     public sealed class PhysicsWorld2D
     {
         private readonly List<RigidBody2D> _bodies = new List<RigidBody2D>();
         private readonly List<Contact2D> _contacts = new List<Contact2D>();
+        private Dictionary<long, Contact2D> _previousContacts = new Dictionary<long, Contact2D>();
         private float _accumulator;
         private int _nextId = 1;
         public PhysicsWorld2D(PhysicsSettings? settings=null) { Settings=settings??new PhysicsSettings(); Settings.Validate(); }
@@ -17,11 +18,18 @@ namespace VoxelDestruct.Physics2D
         public Vec2 Gravity { get; set; } = new Vec2(0,-9.81f);
         public IReadOnlyList<RigidBody2D> Bodies => _bodies;
         public IReadOnlyList<Contact2D> Contacts => _contacts;
+        public int BroadPhasePairCount { get; private set; }
         public event Action<Contact2D>? ContactStarted;
+        public event Action<Contact2D>? ContactPersisted;
+        public event Action<RigidBody2D,RigidBody2D>? ContactEnded;
 
         public RigidBody2D CreateBody(Shape2D shape,BodyType type=BodyType.Dynamic,float mass=1)
         { var body=new RigidBody2D(_nextId++,shape,type,mass); _bodies.Add(body); return body; }
         public bool RemoveBody(RigidBody2D body)=>_bodies.Remove(body);
+
+        /// <summary>Returns bodies whose broad-phase bounds overlap an area and match the supplied layer mask.</summary>
+        public List<RigidBody2D> Query(Aabb2 area,uint layerMask=uint.MaxValue)
+        {var result=new List<RigidBody2D>();foreach(var body in _bodies)if((body.CollisionLayer&layerMask)!=0&&body.Shape.Bounds(body.Position).Overlaps(area))result.Add(body);return result;}
 
         /// <returns>Number of fixed simulation steps performed.</returns>
         public int Update(float elapsedSeconds)
@@ -47,16 +55,24 @@ namespace VoxelDestruct.Physics2D
                 b.Rotation += b.AngularVelocity*dt;
                 b.Force=Vec2.Zero; b.Torque=0;
             }
-            _contacts.Clear();
-            for(var i=0;i<_bodies.Count;i++) for(var j=i+1;j<_bodies.Count;j++)
-            {
-                var a=_bodies[i]; var b=_bodies[j];
-                if(a.Type==BodyType.Static&&b.Type==BodyType.Static) continue;
-                if(Collision2D.TryContact(a,b,out var c)){_contacts.Add(c); ContactStarted?.Invoke(c); a.Wake(); b.Wake();}
-            }
-            for(var iteration=0;iteration<Settings.VelocityIterations;iteration++) foreach(var c in _contacts) SolveVelocity(c);
-            foreach(var c in _contacts) CorrectPosition(c);
+            BuildContacts();
+            for(var iteration=0;iteration<Settings.VelocityIterations;iteration++) foreach(var c in _contacts) if(!c.A.IsTrigger&&!c.B.IsTrigger) SolveVelocity(c);
+            foreach(var c in _contacts) if(!c.A.IsTrigger&&!c.B.IsTrigger) CorrectPosition(c);
             UpdateSleeping(dt);
+        }
+
+        private void BuildContacts()
+        {
+            _contacts.Clear();var current=new Dictionary<long,Contact2D>();var candidates=SweepBroadPhase2D.Build(_bodies);BroadPhasePairCount=candidates.Count;
+            foreach(var pair in candidates) if(Collision2D.TryContact(pair.A,pair.B,out var contact))
+            {
+                _contacts.Add(contact);var key=PairKey(pair.A.Id,pair.B.Id);current[key]=contact;
+                if(_previousContacts.ContainsKey(key))ContactPersisted?.Invoke(contact);else ContactStarted?.Invoke(contact);
+                var relative=pair.B.Velocity-pair.A.Velocity;var wakeThreshold=Settings.SleepVelocity*Settings.SleepVelocity;
+                if(!pair.A.IsTrigger&&!pair.B.IsTrigger&&relative.LengthSquared>wakeThreshold){if(pair.A.IsSleeping)pair.A.Wake();if(pair.B.IsSleeping)pair.B.Wake();}
+            }
+            foreach(var item in _previousContacts)if(!current.ContainsKey(item.Key))ContactEnded?.Invoke(item.Value.A,item.Value.B);
+            _previousContacts=current;
         }
 
         private static void SolveVelocity(Contact2D c)
@@ -97,5 +113,6 @@ namespace VoxelDestruct.Physics2D
             { if(b.Velocity.LengthSquared<threshold&&MathF.Abs(b.AngularVelocity)<Settings.SleepVelocity){b.SleepTime+=dt;if(b.SleepTime>=Settings.SleepDelay){b.IsSleeping=true;b.Velocity=Vec2.Zero;b.AngularVelocity=0;}}else b.SleepTime=0; }
         }
         private static Vec2 Cross(float scalar,Vec2 v)=>new Vec2(-scalar*v.Y,scalar*v.X);
+        private static long PairKey(int a,int b)=>((long)System.Math.Min(a,b)<<32)|(uint)System.Math.Max(a,b);
     }
 }
