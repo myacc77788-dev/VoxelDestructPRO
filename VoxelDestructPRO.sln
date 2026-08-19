@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoxelDestruct.Core", "src\VoxelDestruct.Core\VoxelDestruct.Core.csproj", "{2A10191E-E91B-4DFA-B7BA-43D90D52EF20}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoxelDestruct.Core.Tests", "tests\VoxelDestruct.Core.Tests\VoxelDestruct.Core.Tests.csproj", "{D945661B-5543-4017-88D0-6C51B38E33A1}"
+EndProject
+Global
+ GlobalSection(SolutionConfigurationPlatforms) = preSolution
+  Debug|Any CPU = Debug|Any CPU
+  Release|Any CPU = Release|Any CPU
+ EndGlobalSection
+ GlobalSection(ProjectConfigurationPlatforms) = postSolution
+  {2A10191E-E91B-4DFA-B7BA-43D90D52EF20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {2A10191E-E91B-4DFA-B7BA-43D90D52EF20}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {2A10191E-E91B-4DFA-B7BA-43D90D52EF20}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {2A10191E-E91B-4DFA-B7BA-43D90D52EF20}.Release|Any CPU.Build.0 = Release|Any CPU
+  {D945661B-5543-4017-88D0-6C51B38E33A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {D945661B-5543-4017-88D0-6C51B38E33A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {D945661B-5543-4017-88D0-6C51B38E33A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {D945661B-5543-4017-88D0-6C51B38E33A1}.Release|Any CPU.Build.0 = Release|Any CPU
+ EndGlobalSection
+EndGlobal
