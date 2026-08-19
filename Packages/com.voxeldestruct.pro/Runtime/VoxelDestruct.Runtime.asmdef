@@ -1,0 +1,7 @@
+{
+  "name": "VoxelDestruct.Runtime",
+  "rootNamespace": "VoxelDestruct",
+  "references": [],
+  "autoReferenced": true,
+  "allowUnsafeCode": false
+}

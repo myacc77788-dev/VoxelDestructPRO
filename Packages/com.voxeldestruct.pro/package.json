@@ -1,0 +1,13 @@
+{
+  "name": "com.voxeldestruct.pro",
+  "version": "0.1.0",
+  "displayName": "Voxel Destruct PRO",
+  "description": "Runtime-independent voxel destruction plus deterministic 2D/3D physics.",
+  "unity": "2021.3",
+  "license": "MIT",
+  "keywords": ["voxel", "destruction", "physics", "simulation"],
+  "author": { "name": "VoxelDestructPRO contributors" },
+  "samples": [
+    { "displayName": "Destruction Demo", "description": "Click-to-damage voxel body", "path": "Samples~/DestructionDemo" }
+  ]
+}
