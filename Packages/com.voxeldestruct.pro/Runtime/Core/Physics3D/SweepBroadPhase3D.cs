@@ -7,7 +7,7 @@ namespace VoxelDestruct.Physics3D
     internal static class SweepBroadPhase3D
     {
         internal readonly struct Pair { public readonly RigidBody3D A,B; public Pair(RigidBody3D a,RigidBody3D b){A=a;B=b;} }
-        private readonly struct Proxy { public readonly RigidBody3D Body;public readonly Aabb3 Bounds;public Proxy(RigidBody3D body){Body=body;Bounds=body.Shape.Bounds(body.Position);} }
+        private readonly struct Proxy { public readonly RigidBody3D Body;public readonly Aabb3 Bounds;public Proxy(RigidBody3D body){Body=body;Bounds=body.Shape.Bounds(body.Position,body.Rotation);} }
         public static List<Pair> Build(IReadOnlyList<RigidBody3D> bodies)
         {
             var proxies=new List<Proxy>(bodies.Count);foreach(var body in bodies)proxies.Add(new Proxy(body));

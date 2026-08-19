@@ -13,7 +13,8 @@
 - независимый генератор surface mesh;
 - Unity-компонент, обновляющий `Mesh`/`MeshCollider` и создающий физические обломки;
 - 2D fixed-step physics: круги, AABB, гравитация, силы, импульсы, вращательная реакция, restitution, friction, damping, sleeping;
-- 3D fixed-step physics: сферы, AABB, импульсы, friction, damping, sleeping;
+- 3D fixed-step physics: сферы, OBB, quaternion rotation, world-space inertia, angular impulses, friction, damping и sleeping;
+- distance joints с локальными anchor points и стабилизацией;
 - sweep-and-prune broad phase, collision layers/masks, triggers и полный жизненный цикл контактов;
 - overlap queries для gameplay, серверных и научных симуляций;
 - headless API без Unity-зависимостей;
@@ -102,19 +103,19 @@ world.Step(1f / 60f);
 
 ## Ограничения 0.1
 
-- Box colliders axis-aligned; ориентация боксов пока не участвует в narrow phase.
-- 3D angular dynamics, joints, CCD, GJK/EPA и сетевой fixed-point режим ещё не реализованы.
+- 3D boxes используют quaternion orientation и 15-axis OBB SAT; convex hull/capsule формы ещё не добавлены.
+- Joints, CCD, GJK/EPA, persistent manifolds и сетевой fixed-point режим ещё не реализованы.
 - Broad phase использует sweep-and-prune по оси X; для сильно сгруппированных тысяч тел следующим шагом остаётся dynamic BVH.
 - Unity создаёт один convex fragment mesh на остров; очень большие острова следует декомпозировать или чанковать.
 
-Подробнее: [архитектура и контракт симуляции](docs/ARCHITECTURE.md).
+Подробнее: [архитектура и контракт симуляции](docs/ARCHITECTURE.md) и честный [план приближения к PhysX](docs/PHYSX_PARITY.md).
 
 ## Roadmap
 
 1. Chunked voxel storage, jobified meshing и dirty-region rebuild.
-2. Dynamic AABB tree, collision layers и trigger/query API.
-3. OBB/capsule/convex hull, SAT и GJK/EPA.
-4. 3D inertia tensors, quaternion integration, joints и constraints.
+2. Dynamic AABB tree и allocation-free query buffers.
+3. Capsule/convex hull, GJK/EPA и contact clipping.
+4. Persistent contact manifolds, hinge/fixed joints и solver islands.
 5. CCD, rollback snapshots, serializer и optional fixed-point backend.
 6. Unity Jobs/Burst adapter, Godot binding и native C ABI при необходимости.
 

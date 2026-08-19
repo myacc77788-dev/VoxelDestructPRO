@@ -22,6 +22,7 @@ namespace VoxelDestruct.Math
         public static Vec3 operator -(Vec3 v) => new Vec3(-v.X,-v.Y,-v.Z);
         public static Vec3 operator *(Vec3 v,float s) => new Vec3(v.X*s,v.Y*s,v.Z*s);
         public static Vec3 operator *(float s,Vec3 v) => v*s;
+        public static Vec3 Multiply(Vec3 a,Vec3 b)=>new Vec3(a.X*b.X,a.Y*b.Y,a.Z*b.Z);
         public static Vec3 operator /(Vec3 v,float s) => new Vec3(v.X/s,v.Y/s,v.Z/s);
         public bool Equals(Vec3 other) => X.Equals(other.X)&&Y.Equals(other.Y)&&Z.Equals(other.Z);
         public override bool Equals(object? obj) => obj is Vec3 v && Equals(v);

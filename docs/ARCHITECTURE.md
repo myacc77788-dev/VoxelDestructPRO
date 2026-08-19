@@ -6,6 +6,8 @@
 - **Core/Physics2D** — fixed-step circle/AABB rigid bodies, impulses, friction, damping and sleep.
 - **Core/Physics3D** — fixed-step sphere/AABB bodies with contacts and sleep.
 - **Physics broad phase** — deterministic X-axis sweep-and-prune, bilateral layer/mask filtering, triggers, overlap queries, and started/persisted/ended contact events.
+- **3D rigid bodies** — quaternion integration, oriented-box SAT, transformed inertia and angular contact response.
+- **Constraints** — body-local anchored distance joints solved in the sequential impulse loop.
 - **Core/Voxels** — materials, health, radial damage, six-neighbour support graph, fragment extraction and exposed-face meshing.
 - **Unity** — MonoBehaviour adapters, Unity Mesh conversion, ray/projectile damage and Rigidbody fragment creation.
 
@@ -17,7 +19,7 @@ Call `Update(realDelta)` when the caller has variable timing, or `Step(fixedDelt
 
 ## Current collider guarantees
 
-The initial production foundation supports circles/spheres and axis-aligned boxes. Box rotation is not included in narrow-phase bounds yet. The public shape abstraction permits adding capsules, convex hulls, SAT/GJK and a BVH without changing world consumers.
+The 3D solver supports spheres and fully oriented boxes. Box/box narrow phase uses all 15 separating axes; sphere/box contacts run in box-local space. Quaternion integration, local inertia tensors transformed to world space, and contact-point angular impulses are included. The public shape abstraction permits adding capsules, convex hulls and GJK/EPA without changing world consumers.
 
 ## Voxel lifecycle
 
